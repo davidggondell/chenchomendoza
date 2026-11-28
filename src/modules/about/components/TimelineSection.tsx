@@ -1,12 +1,5 @@
 import React, { useState, useMemo } from "react";
-import {
-  Box,
-  Typography,
-  Skeleton,
-  Dialog,
-  IconButton,
-  ButtonBase,
-} from "@mui/material";
+import { Box, Typography, Skeleton, Dialog, IconButton, ButtonBase } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
@@ -14,11 +7,9 @@ import PhotoLibraryOutlinedIcon from "@mui/icons-material/PhotoLibraryOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { useLanguage } from "../../../i18n";
 import { ErrorAlert } from "../../common/components/ErrorAlert";
+import { LinkedText } from "../../common/components/LinkedText";
 import { useTrajectoryTimeline } from "../hooks/useAboutData";
-import {
-  getLocalizedText,
-  groupTimelineEventsByYear,
-} from "../services/aboutService";
+import { getLocalizedText, groupTimelineEventsByYear } from "../services/aboutService";
 import type { TimelineCategory, TimelineEvent } from "../types";
 
 type FilterValue = "all" | TimelineCategory;
@@ -48,10 +39,7 @@ export const TimelineSection: React.FC = () => {
     return events.filter((e) => e.category === filter);
   }, [events, filter]);
 
-  const groupedEvents = useMemo(
-    () => groupTimelineEventsByYear(filteredEvents),
-    [filteredEvents]
-  );
+  const groupedEvents = useMemo(() => groupTimelineEventsByYear(filteredEvents), [filteredEvents]);
 
   const linePositionSm = "90px";
   const linePositionXs = "14px";
@@ -90,10 +78,7 @@ export const TimelineSection: React.FC = () => {
     }
 
     return {
-      label:
-        event.type === "project"
-          ? t("project.aboutme.tag.project")
-          : t("project.aboutme.tag.expo"),
+      label: event.type === "project" ? t("project.aboutme.tag.project") : t("project.aboutme.tag.expo"),
       accentColor: "#94a3b8",
       badgeBg: "rgba(148, 163, 184, 0.16)",
       badgeColor: "#475569",
@@ -210,7 +195,7 @@ export const TimelineSection: React.FC = () => {
           sx={{
             position: "relative",
             "&::before": {
-              content: "\"\"",
+              content: '""',
               position: "absolute",
               top: 0,
               bottom: 0,
@@ -387,6 +372,7 @@ export const TimelineSection: React.FC = () => {
                 <Box
                   sx={{
                     flex: 1,
+                    minWidth: 0,
                     display: "flex",
                     flexDirection: "column",
                     gap: 1.75,
@@ -420,13 +406,6 @@ export const TimelineSection: React.FC = () => {
                           gap: { xs: 2, sm: 2.5 },
                           width: "100%",
                           boxSizing: "border-box",
-                          transition: "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
-                          "&:hover": {
-                            transform: "translateY(-1px)",
-                            boxShadow: "0 6px 22px rgba(0, 0, 0, 0.07)",
-                            borderColor: "rgba(0, 0, 0, 0.14)",
-                            borderLeftColor: style.accentColor,
-                          },
                         }}
                       >
                         {/* Subtle decorative watermark icon */}
@@ -491,6 +470,7 @@ export const TimelineSection: React.FC = () => {
                                 width: "100%",
                                 height: "100%",
                                 objectFit: "cover",
+                                objectPosition: item.imagePosition || "center",
                                 display: "block",
                                 opacity: item.image && loadedImages[item.image] ? 1 : 0,
                                 transition: "transform 0.35s ease, opacity 0.35s ease",
@@ -577,9 +557,13 @@ export const TimelineSection: React.FC = () => {
                               lineHeight: 1.55,
                               fontWeight: 500,
                               textAlign: "left",
+                              width: "100%",
+                              overflowWrap: "anywhere",
+                              wordBreak: "break-word",
+                              whiteSpace: "pre-line",
                             }}
                           >
-                            {itemTitle}
+                            <LinkedText text={itemTitle} />
                           </Typography>
                         </Box>
                       </Box>
@@ -687,8 +671,17 @@ export const TimelineSection: React.FC = () => {
                   {previewEvent.year}
                 </Typography>
               )}
-              <Typography sx={{ fontSize: "0.92rem", color: "#f5f5f5", lineHeight: 1.5 }}>
-                {getLocalizedText(previewEvent.title, language)}
+              <Typography
+                sx={{
+                  fontSize: "0.92rem",
+                  color: "#f5f5f5",
+                  lineHeight: 1.5,
+                  overflowWrap: "anywhere",
+                  wordBreak: "break-word",
+                  whiteSpace: "pre-line",
+                }}
+              >
+                <LinkedText text={getLocalizedText(previewEvent.title, language)} variant="dark" />
               </Typography>
             </Box>
           </Box>

@@ -176,6 +176,15 @@ export const enqueueGalleryImageLoad = (
   };
 };
 
+const shuffleArray = <T>(items: T[]): T[] => {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+
 export const fetchGalleryImages = async (category: string): Promise<ImageItem[]> => {
   await ensureAnonymousAuth();
   const categoryRef = ref(storage, category);
@@ -189,7 +198,7 @@ export const fetchGalleryImages = async (category: string): Promise<ImageItem[]>
   const isPortrait = category === "RETRATO";
   const defaultAspectRatio = isPortrait ? 1.5 : 0.67;
 
-  return result.items.map((itemRef, index) => {
+  const items = result.items.map((itemRef, index) => {
     const rawName = itemRef.name.replace(/\.[^/.]+$/, "");
     const storagePath = itemRef.fullPath;
     const cached = resolvedCache.get(storagePath);
@@ -204,4 +213,6 @@ export const fetchGalleryImages = async (category: string): Promise<ImageItem[]>
       aspectRatio: cached ? cached.height / (cached.width || 1) : defaultAspectRatio,
     };
   });
+
+  return shuffleArray(items);
 };

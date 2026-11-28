@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Box, Skeleton, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useLanguage } from "../../../i18n";
+import { LinkedText } from "../../common/components/LinkedText";
 import { useBio } from "../hooks/useAboutData";
 import { getLocalizedText } from "../services/aboutService";
 
@@ -149,9 +150,11 @@ export const BioSection: React.FC = () => {
             lineHeight: 1.7,
             color: "text.primary",
             mb: 2,
+            overflowWrap: "anywhere",
+            whiteSpace: "pre-line",
           }}
         >
-          {firstParagraph}
+          <LinkedText text={firstParagraph} />
         </Typography>
 
         <Typography
@@ -161,9 +164,11 @@ export const BioSection: React.FC = () => {
             lineHeight: 1.7,
             color: "text.primary",
             mb: 2,
+            overflowWrap: "anywhere",
+            whiteSpace: "pre-line",
           }}
         >
-          {secondParagraph}
+          <LinkedText text={secondParagraph} />
         </Typography>
 
         <Typography
@@ -172,9 +177,11 @@ export const BioSection: React.FC = () => {
             fontSize: isSm ? 13 : 15,
             lineHeight: 1.7,
             color: "text.primary",
+            overflowWrap: "anywhere",
+            whiteSpace: "pre-line",
           }}
         >
-          {thirdParagraph}
+          <LinkedText text={thirdParagraph} />
         </Typography>
       </Box>
 

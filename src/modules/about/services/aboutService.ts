@@ -127,6 +127,7 @@ export const fetchTrajectoryTimeline = async (): Promise<TimelineEvent[]> => {
       type: "award",
       title: a.title,
       image: a.image,
+      imagePosition: a.imagePosition,
     })),
     ...expos.map((e) => ({
       id: e.id,
@@ -137,6 +138,7 @@ export const fetchTrajectoryTimeline = async (): Promise<TimelineEvent[]> => {
       type: e.type || "expo",
       title: e.title,
       image: e.image,
+      imagePosition: e.imagePosition,
     })),
     ...publications.map((p) => ({
       id: p.id,
@@ -147,6 +149,7 @@ export const fetchTrajectoryTimeline = async (): Promise<TimelineEvent[]> => {
       type: p.tag || "editorial",
       title: p.title,
       image: p.image,
+      imagePosition: p.imagePosition,
     })),
   ];
 

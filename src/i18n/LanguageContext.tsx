@@ -21,11 +21,6 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 const detectDefaultLanguage = (): Language => {
   if (typeof window === "undefined") return "es";
 
-  const saved = localStorage.getItem("app_language") as Language;
-  if (saved && (saved === "es" || saved === "gl" || saved === "en")) {
-    return saved;
-  }
-
   const browserLang = (navigator.language || "").toLowerCase();
   if (browserLang.startsWith("gl")) return "gl";
   if (browserLang.startsWith("es")) return "es";
@@ -39,12 +34,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    try {
-      localStorage.setItem("app_language", lang);
-      document.documentElement.lang = lang;
-    } catch {
-      // Ignore storage errors in private browsing
-    }
+    document.documentElement.lang = lang;
   };
 
   useEffect(() => {

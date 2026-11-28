@@ -15,6 +15,7 @@ export interface AwardItem {
   isAward?: boolean;
   title: LocalizedText;
   image?: string;
+  imagePosition?: string;
 }
 
 export interface ExhibitionItem {
@@ -24,6 +25,7 @@ export interface ExhibitionItem {
   type?: string; // "expo" | "project"
   title: LocalizedText;
   image?: string;
+  imagePosition?: string;
 }
 
 export interface PublicationItem {
@@ -33,6 +35,7 @@ export interface PublicationItem {
   tag?: string; // "press" | "guide" | "editorial" | "institutional"
   title: LocalizedText;
   image?: string;
+  imagePosition?: string;
 }
 
 export type TimelineCategory = "award" | "expo" | "publication";
@@ -46,6 +49,7 @@ export interface TimelineEvent {
   type: string; // "award" | "expo" | "project" | "press" | "guide" | "editorial" | "institutional"
   title: LocalizedText;
   image?: string;
+  imagePosition?: string;
 }
 
 export interface YearGroup {
