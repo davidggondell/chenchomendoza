@@ -278,6 +278,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ images, initialInd
       return;
     }
 
+    e.preventDefault();
     e.stopPropagation();
     lastButtonTouchTimeRef.current = Date.now();
     triggerRipple(rippleEl);

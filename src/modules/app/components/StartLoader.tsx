@@ -98,8 +98,15 @@ export const StartLoader: React.FC = () => {
 
   return (
     <Box
-      onPointerDown={handleDismiss}
-      onClick={handleDismiss}
+      onTouchEnd={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleDismiss();
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        handleDismiss();
+      }}
       onAnimationEnd={(e) => {
         if (imageReady && e.target === e.currentTarget) {
           handleDismiss();
